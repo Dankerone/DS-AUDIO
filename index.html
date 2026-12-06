@@ -1,255 +1,311 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18177406151"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'AW-18177406151');
-    </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DS Audio — Cotizador Profesional</title>
-
-    <meta name="description" content="Audio e iluminación profesional en Querétaro. 7 paquetes adaptados a tu evento.">
-    <meta property="og:title" content="DS Audio — Paquetes de Sonido y Luces">
-    <meta property="og:image" content="DS-logo.jpeg">
-
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --accent: #ff3c6e;
-            --gold: #f5c842;
-            --cyan: #00e5ff;
-            --text: #ffffff;
-            --card-bg: rgba(10, 10, 18, 0.9);
-            --border: rgba(255, 255, 255, 0.1);
-            --muted: #888888;
-        }
-
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { background: #000; color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
-
-        /* FONDO PRINCIPAL */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-image: url('image_audio e iluminación_1.jpg');
-            background-size: cover;
-            background-position: center;
-            filter: brightness(0.25) blur(2px);
-            z-index: -1;
-        }
-
-        header { padding: 60px 24px 30px; text-align: center; }
-        .logo-img { 
-            width: 130px; height: 130px; border-radius: 50%; border: 2px solid var(--cyan);
-            background: #000; box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
-            object-fit: cover; margin-bottom: 20px;
-        }
-
-        h1 { font-family: 'Bebas Neue', sans-serif; font-size: 70px; letter-spacing: -1px; margin-bottom: 10px; }
-        .subtitle { color: var(--cyan); font-size: 14px; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; }
-
-        .section-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-
-        /* TARJETAS CON FOTOS */
-        .card { 
-            background: var(--card-bg); border-radius: 24px; overflow: hidden;
-            border: 1px solid var(--border); transition: 0.4s ease;
-            display: flex; flex-direction: column;
-        }
-        .card:hover { transform: translateY(-10px); border-color: var(--c); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-
-        .card-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 4px solid var(--c); }
-
-        .card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
-        .pkg-num { font-size: 11px; font-weight: 800; color: var(--c); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
-        .card-title { font-family: 'Bebas Neue', sans-serif; font-size: 32px; margin-bottom: 15px; }
-
-        .price-box { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
-        .price { font-size: 36px; font-family: 'Bebas Neue', sans-serif; color: #fff; }
-        .price span { font-size: 14px; font-family: 'Plus Jakarta Sans'; color: var(--muted); }
-
-        .list { list-style: none; margin-bottom: 25px; flex-grow: 1; }
-        .list li { font-size: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; color: #d0d0d0; }
-        .list li i { color: var(--c); font-size: 12px; }
-
-        /* COLORES */
-        .card[data-cat="fiesta"] { --c: var(--accent); }
-        .card[data-cat="premium"] { --c: #b06cfb; }
-        .card[data-cat="karaoke"] { --c: var(--gold); }
-        .card[data-cat="basico"] { --c: var(--cyan); }
-
-        .btn {
-            background: var(--c); color: #000; padding: 15px; border-radius: 12px;
-            text-decoration: none; text-align: center; font-weight: 700; font-size: 14px;
-            text-transform: uppercase; transition: 0.3s;
-        }
-        .btn:hover { filter: brightness(1.2); transform: scale(1.02); }
-
-        .wa-float {
-            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
-            background: #25d366; border-radius: 50%; display: flex; justify-content: center;
-            align-items: center; color: #fff; font-size: 30px; z-index: 100;
-        }
-
-        /* ESTILOS PARA PREGUNTAS FRECUENTES */
-        .faq-section { max-width: 900px; margin: 40px auto; padding: 0 24px; }
-        .faq-title { font-family: 'Bebas Neue', sans-serif; font-size: 48px; text-align: center; margin-bottom: 30px; color: var(--text); }
-        .faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 15px; backdrop-filter: blur(10px); }
-        .faq-q { font-weight: 700; color: var(--cyan); font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-        .faq-a { color: #d0d0d0; font-size: 14px; line-height: 1.5; padding-left: 26px; }
-
-        @media (max-width: 600px) { h1 { font-size: 50px; } }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ, Renta de Sonido, Luces y Karaoke en Querétaro | DS Audio</title>
+<meta name="description" content="DJ, renta de sonido, luces y karaoke en Querétaro con operador presente todo el evento. 6 paquetes desde $420 MXN/hr. Cotiza por WhatsApp.">
+<link rel="canonical" href="https://dsaudio.pro/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DS Audio — DJ, sonido, luces y karaoke en Querétaro">
+<meta property="og:description" content="6 paquetes con operador presente todo el evento. Cotiza por WhatsApp.">
+<meta property="og:image" content="https://dsaudio.pro/assets/hero.webp">
+<meta property="og:url" content="https://dsaudio.pro/">
+<meta name="theme-color" content="#07111f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"DS Audio QRO","url":"https://dsaudio.pro/","telephone":"+52 446 297 5115","image":"https://dsaudio.pro/assets/hero.webp","priceRange":"$420–$920 MXN/hr","foundingDate":"2022-12","address":{"@type":"PostalAddress","addressLocality":"Santiago de Querétaro","addressRegion":"Querétaro","addressCountry":"MX"},"areaServed":"Querétaro","description":"DJ y renta de sonido, luces y karaoke para fiestas y eventos con operador presente."}
+</script>
+<style>
+/* VOICE: nocturno, seguro, directo — como el flyer de una fiesta bien producida
+   IDEA: la página se comporta como un rack de equipo encendido: oscuro, con LEDs cian
+   PICTURE: video real de un evento DS Audio a pantalla completa en el primer screen
+   COLOUR+TYPE: navy profundo, cian eléctrico de la marca, magenta de luces como acento; Archivo ancho 800 + Archivo
+   LAYOUT: hero de video, tarjetas de paquetes, cotizador, galería deslizable de clips, FAQ, footer */
+:root{color-scheme:dark;--bg:#07111f;--bg2:#0c1a2e;--card:#0f2038;--ink:#eaf4ff;--mute:#9db3cc;--cyan:#22d3ee;--cyan2:#67e8f9;--mag:#ff3d9a;--line:#1d3557}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:16px}
+.btn-wa{background:var(--cyan);color:#04121f}.btn-wa:hover{background:var(--cyan2)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}.btn-ghost:hover{border-color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-    <a href="https://wa.me/524462975115" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--cyan)}
+.nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--mute);font-weight:600;padding:10px 0}.nav a:hover{color:var(--ink)}
+.top .btn{min-height:42px;padding:0 16px}
+@media(max-width:700px){.nav{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="DS Audio, inicio">DS<span>·</span>AUDIO</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#paquetes">Paquetes</a><a href="#cotizador">Cotizador</a><a href="#eventos">Eventos</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/524462975115?text=Hola%2C%20quiero%20cotizar%20un%20evento" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
 
-    <header>
-        <img src="DS-logo.jpeg" alt="Logo" class="logo-img">
-        <h1>DS AUDIO</h1>
-        <p class="subtitle">Santiago de Querétaro</p>
-    </header>
-
-    <div class="section-container">
-        <div class="grid">
-            <div class="card" data-cat="fiesta">
-                <img src="image DJ_1.jpg" class="card-img">
-                <div class="card-content">
-                    <span class="pkg-num">Paquete 1</span>
-                    <h2 class="card-title">Fiesta Iluminada</h2>
-                    <div class="price-box"><div class="price">$920 <span>/ hr + traslado</span></div></div>
-                    <ul class="list">
-                        <li><i class="fas fa-check"></i> Cabina DJ Luxury & Luces</li>
-                        <li><i class="fas fa-check"></i> Servicio de DJ</li>
-                        <li><i class="fas fa-check"></i> Subwoofer + 2 Torres</li>
-                    </ul>
-                    <a href="https://wa.me/524462975115?text=Info%20Paquete%201" class="btn">Reservar ahora</a>
-                </div>
-            </div>
-
-            <div class="card" data-cat="premium">
-                <img src="imagen audio e iluminación_2.jpg" class="card-img">
-                <div class="card-content">
-                    <span class="pkg-num">Paquete 2</span>
-                    <h2 class="card-title">Experiencia Premium</h2>
-                    <div class="price-box"><div class="price">$720 <span>/ hr + traslado</span></div></div>
-                    <ul class="list">
-                        <li><i class="fas fa-check"></i> 2 Subwoofers & 4 Medios</li>
-                        <li><i class="fas fa-check"></i> 3 Micrófonos Pro</li>
-                        <li><i class="fas fa-check"></i> Apoyo Técnico Especializado</li>
-                    </ul>
-                    <a href="https://wa.me/524462975115?text=Info%20Paquete%202" class="btn">Reservar ahora</a>
-                </div>
-            </div>
-
-            <div class="card" data-cat="karaoke">
-                <img src="imagen karaoke_3.jpg" class="card-img">
-                <div class="card-content">
-                    <span class="pkg-num">Paquete 3</span>
-                    <h2 class="card-title">Karaoke con Luces</h2>
-                    <div class="price-box"><div class="price">$690 <span>/ hr + traslado</span></div></div>
-                    <ul class="list">
-                        <li><i class="fas fa-check"></i> Proyector y Pantalla</li>
-                        <li><i class="fas fa-check"></i> 2 Micrófonos inalámbricos</li>
-                        <li><i class="fas fa-check"></i> Audio + Iluminación</li>
-                    </ul>
-                    <a href="https://wa.me/524462975115?text=Info%20Paquete%203" class="btn">Reservar ahora</a>
-                </div>
-            </div>
-
-            <div class="card" data-cat="karaoke">
-                <img src="imagen karaoke_2.jpg" class="card-img">
-                <div class="card-content">
-                    <span class="pkg-num">Paquete 4</span>
-                    <h2 class="card-title">Karaoke Estándar</h2>
-                    <div class="price-box"><div class="price">$620 <span>/ hr + traslado</span></div></div>
-                    <ul class="list">
-                        <li><i class="fas fa-check"></i> Proyector y Pantalla</li>
-                        <li><i class="fas fa-check"></i> Micrófonos inalámbricos</li>
-                        <li><i class="fas fa-check"></i> Sonido Nítido Pro</li>
-                    </ul>
-                    <a href="https://wa.me/524462975115?text=Info%20Paquete%204" class="btn">Reservar ahora</a>
-                </div>
-            </div>
-
-            <div class="card" data-cat="fiesta">
-                <img src="imagen audio_1.jpg" class="card-img">
-                <div class="card-content">
-                    <span class="pkg-num">Paquete 5</span>
-                    <h2 class="card-title">Fiesta Completa</h2>
-                    <div class="price-box"><div class="price">$520 <span>/ hr + traslado</span></div></div>
-                    <ul class="list">
-                        <li><i class="fas fa-check"></i> Subwoofer + 2 Medios</li>
-                        <li><i class="fas fa-check"></i> 2 Micrófonos + Luces</li>
-                        <li><i class="fas fa-check"></i> Soporte Técnico</li>
-                    </ul>
-                    <a href="https://wa.me/524462975115?text=Info%20Paquete%205" class="btn">Reservar ahora</a>
-                </div>
-            </div>
-
-            <div class="card" data-cat="basico">
-                <img src="image_audio e iluminación_1.jpg" class="card-img">
-                <div class="card-content">
-                    <span class="pkg-num">Paquete 7</span>
-                    <h2 class="card-title">Básico de Sonido</h2>
-                    <div class="price-box"><div class="price">$370 <span>/ hr + traslado</span></div></div>
-                    <ul class="list">
-                        <li><i class="fas fa-check"></i> 1 Subwoofer + 2 Medios</li>
-                        <li><i class="fas fa-check"></i> 1 Micrófono</li>
-                        <li><i class="fas fa-check"></i> Ideal para reuniones</li>
-                    </ul>
-                    <a href="https://wa.me/524462975115?text=Info%20Paquete%207" class="btn">Reservar ahora</a>
-                </div>
-            </div>
-        </div>
+<style>
+.hero{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero video,.hero .shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero .shade{z-index:-1;background:linear-gradient(180deg,rgba(7,17,31,.25) 0%,rgba(7,17,31,.55) 45%,var(--bg) 100%)}
+.hero .wrap{width:100%;padding:0 max(5vw,16px) clamp(36px,6vw,72px)}
+.hero p.loc{color:var(--cyan2);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(36px,6.2vw,72px);max-width:15ch}
+.hero .sub{font-size:clamp(17px,2vw,20px);color:#d5e6f7;max-width:46ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:0;list-style:none;color:var(--mute);font-weight:600;font-size:15px}
+.chips li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);margin-right:9px;vertical-align:1px}
+</style>
+<section class="hero" id="inicio">
+  <video autoplay muted loop playsinline poster="assets/hero.webp" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+  <div class="wrap">
+    <p class="loc">Santiago de Querétaro · desde 2022</p>
+    <h1>DJ, sonido, luces y karaoke en Querétaro</h1>
+    <p class="sub">Tú solo disfruta la fiesta.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/524462975115?text=Hola%2C%20quiero%20cotizar%20un%20evento" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <a class="btn btn-ghost" href="#paquetes">Ver paquetes</a>
     </div>
+    <ul class="chips"><li>Desde $420 MXN/hr</li><li>Mínimo 3 horas</li></ul>
+  </div>
+</section>
 
-    <div class="faq-section">
-        <h2 class="faq-title">Preguntas Frecuentes</h2>
-        
-        <div class="faq-item">
-            <div class="faq-q"><i class="fas fa-clock"></i> ¿Cuál es el tiempo mínimo de contratación?</div>
-            <div class="faq-a">Contamos con un mínimo de 3 horas para la contratación de cualquiera de nuestros servicios.</div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-q"><i class="fas fa-music"></i> ¿Tienen música de géneros específicos?</div>
-            <div class="faq-a">¡Manejamos de todo! Nuestra biblioteca musical es completa y versátil para adaptarnos al ambiente que busques en tu fiesta.</div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-q"><i class="fas fa-volume-up"></i> ¿Qué es un "medio" exactamente?</div>
-            <div class="faq-a">Se refiere a la bocina encargada de las frecuencias medias (voces e instrumentos), que combinada con el subwoofer genera un sonido equilibrado y potente.</div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-q"><i class="fas fa-wallet"></i> ¿Cómo se maneja el pago?</div>
-            <div class="faq-a">Se requiere el 50% de anticipo para apartar la fecha y el 50% restante se liquida el día del evento al momento de la instalación.</div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-q"><i class="fas fa-truck"></i> ¿Cuántos traslados se cobran?</div>
-            <div class="faq-a">Solamente se realiza el cobro de 1 traslado por evento, el cual cubre la entrega e instalación y el retiro del equipo.</div>
-        </div>
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:32px}
+.head h2{font-size:clamp(30px,4vw,46px)}
+.head p{color:var(--mute);margin:0;max-width:48ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pk img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bg2)}
+.pk .bd{padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.pk .n{color:var(--cyan2);font-weight:600;font-size:14px}
+.pk h3{font-size:24px}
+.price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.price b{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;font-size:34px}
+.price span{color:var(--mute);font-size:15px}
+.pk ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.pk li{padding-left:24px;position:relative}
+.pk li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:2px;background:var(--cyan)}
+.pk li.op{color:var(--cyan2);font-weight:600}
+.pk .btn{margin-top:auto}
+.pk.pop{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 18px 50px -20px rgba(34,211,238,.45)}
+.tag{align-self:flex-start;background:var(--mag);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
+.note{color:var(--mute);font-size:15px;margin:22px 0 0}
+</style>
+<section class="band" id="paquetes">
+  <div class="wrap">
+    <div class="head">
+      <h2>Paquetes</h2>
+      <p>Precios por hora en MXN, más traslado. Todos incluyen montaje, desmontaje y un operador presente durante todo tu evento.</p>
     </div>
+    <div class="grid" id="pkgrid"></div>
+    <p class="note">Traslado desde $300 MXN dentro de la zona metropolitana de Querétaro. Fechas especiales (como 31 de diciembre) pueden tener tarifa distinta.</p>
+  </div>
+</section>
 
-    <footer style="text-align: center; padding: 40px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border);">
-        &copy; 2026 DS AUDIO • Querétaro, MX
-    </footer>
+<style>
+.calc{background:linear-gradient(135deg,var(--bg2),#0a2240);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.calc h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+.calc .lead{color:var(--mute);margin:0 0 24px}
+.f{display:grid;gap:8px;margin-bottom:18px}
+.f label{font-weight:600}
+select,input[type=number]{width:100%;min-height:48px;font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.hrs{display:flex;align-items:center;gap:10px}
+.hrs button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.hrs input{text-align:center}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px)}
+.out .k{color:var(--mute);font-weight:600;margin:0}
+.out .big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(42px,6vw,64px);color:var(--cyan2);margin:4px 0 18px;white-space:nowrap}
+.out dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0 0 22px}
+.out dt{color:var(--mute)}.out dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+.out small{display:block;color:var(--mute);margin-top:14px;font-size:14px}
+@media(max-width:760px){.calc .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band calc" id="cotizador">
+  <div class="wrap">
+    <div>
+      <h2>Calcula tu evento</h2>
+      <p class="lead">Elige paquete y horas para ver un estimado. Te confirmamos el total exacto por WhatsApp según tu ubicación y fecha.</p>
+      <div class="f"><label for="cPk">Paquete</label><select id="cPk"></select></div>
+      <div class="f"><label for="cH">Horas de servicio (mínimo 3)</label>
+        <div class="hrs"><button type="button" id="hMinus" aria-label="Menos horas">−</button><input id="cH" type="number" min="3" max="12" value="4" inputmode="numeric"><button type="button" id="hPlus" aria-label="Más horas">+</button></div>
+      </div>
+    </div>
+    <div class="out" aria-live="polite">
+      <p class="k">Estimado desde</p>
+      <p class="big" id="oTot">$0</p>
+      <dl>
+        <dt>Servicio</dt><dd id="oSrv">$0</dd>
+        <dt>Traslado</dt><dd>desde $300</dd>
+        <dt>Anticipo para apartar</dt><dd id="oAnt">$0</dd>
+      </dl>
+      <a class="btn btn-wa" id="oWa" href="#" target="_blank" rel="noopener" style="width:100%">Apartar fecha por WhatsApp</a>
+      <small>Precios en MXN. El resto se paga el día del evento.</small>
+    </div>
+  </div>
+</section>
 
+<style>
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.clip{flex:0 0 clamp(200px,24vw,280px);scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--bg2);aspect-ratio:9/16;border:1px solid var(--line)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.railnav{display:flex;gap:10px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.corp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.corp img{width:100%;height:auto;border-radius:18px;display:block;border:1px solid var(--line)}
+.corp h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.corp p{color:var(--mute);margin:0 0 20px}
+@media(max-width:760px){.corp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="eventos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Eventos reales</h2>
+      <div class="railnav"><button type="button" id="rPrev" aria-label="Anterior">←</button><button type="button" id="rNext" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Clips de eventos"></div>
+    <div class="corp">
+      <img src="assets/evento-empresarial.webp" alt="Capacitación empresarial en nave industrial de Querétaro con proyector, pantalla y audio de DS Audio" loading="lazy" width="1200" height="675">
+      <div>
+        <h3>También eventos empresariales</h3>
+        <p>Capacitaciones, posadas, juntas y presentaciones: audio con micrófonos, proyector y pantalla, montados y operados por nosotros.</p>
+        <a class="btn btn-ghost" href="https://wa.me/524462975115?text=Hola%2C%20quiero%20cotizar%20un%20evento%20empresarial" target="_blank" rel="noopener">Cotizar evento empresarial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;counter-reset:s}
+.step{border-top:2px solid var(--cyan);padding-top:18px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--cyan2);font-size:17px;margin-right:12px;vertical-align:3px}
+.step p{color:var(--mute);margin:0}
+</style>
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><h2>Así de fácil</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Cotiza</h3><p>Mándanos por WhatsApp fecha, lugar, horas y tipo de evento. Te respondemos con el total.</p></div>
+      <div class="step"><h3>Aparta</h3><p>Asegura tu fecha con el anticipo. El resto se paga el día del evento.</p></div>
+      <div class="step"><h3>Disfruta</h3><p>Llegamos, montamos, operamos el equipo toda la fiesta y lo recogemos al terminar.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--cyan);font-size:26px;font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--mute);margin:0 0 20px;max-width:68ch}
+</style>
+<section class="band" id="preguntas">
+  <div class="wrap">
+    <div class="head"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:40px max(5vw,16px) 100px;color:var(--mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.foot b{color:var(--ink)}
+.foot a{color:var(--cyan2)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.fab svg{width:32px;height:32px;fill:#fff}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div><b>DS Audio QRO</b><br>Renta de sonido, luces y karaoke · Santiago de Querétaro, México</div>
+    <div>WhatsApp: <a href="https://wa.me/524462975115" target="_blank" rel="noopener">446 297 5115</a><br>© 2026 DS Audio</div>
+  </div>
+</footer>
+<a class="fab" href="https://wa.me/524462975115?text=Hola%2C%20quiero%20cotizar%20un%20evento" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const WA='https://wa.me/524462975115?text=';
+const fmt=n=>'$'+n.toLocaleString('es-MX');
+const P=[
+ {n:1,t:'Fiesta Iluminada',r:920,img:'paquete-1-fiesta-iluminada',alt:'Cabina DJ con luces rojas y torres de sonido montadas por DS Audio en evento de Querétaro',it:['Servicio de DJ','Cabina DJ con luces','Subwoofer + 2 torres de medios'],pop:true},
+ {n:2,t:'Experiencia Premium',r:720,img:'paquete-2-experiencia-premium',alt:'Invitados bailando en fiesta con sonido Experiencia Premium de DS Audio',it:['2 subwoofers + 4 medios','3 micrófonos profesionales','Para eventos grandes']},
+ {n:3,t:'Karaoke con Luces',r:690,img:'paquete-3-karaoke-con-luces',alt:'Fiesta de cumpleaños con karaoke, proyector, pantalla y luces de colores de DS Audio',it:['Proyector y pantalla','Subwoofer + 2 torres de medios','2 micrófonos inalámbricos','Par de luces']},
+ {n:4,t:'Karaoke',r:620,img:'paquete-4-karaoke',alt:'Karaoke en casa con pantalla, proyector y bocinas en tripié de DS Audio',it:['Proyector y pantalla','Subwoofer + 2 torres de medios','2 micrófonos inalámbricos']},
+ {n:5,t:'Fiesta Completa',r:520,img:'paquete-5-fiesta-completa',alt:'Fiesta en salón con subwoofer, torres de medios, micrófono y luces de colores de DS Audio en Querétaro',it:['Subwoofer + 2 medios','2 micrófonos','Par de luces']},
+ {n:6,t:'Esenciales de Sonido',r:420,img:'paquete-6-esenciales-de-sonido',alt:'Subwoofer y dos torres de medios en tripié de DS Audio montados en terraza de evento en Querétaro',it:['Subwoofer + 2 medios','2 micrófonos','Para reuniones y eventos chicos']}
+];
+const msg=s=>WA+encodeURIComponent(s);
+document.getElementById('pkgrid').innerHTML=P.map(p=>`<article class="pk${p.pop?' pop':''}">
+<img src="assets/${p.img}.webp" alt="${p.alt}" loading="lazy" width="800" height="600">
+<div class="bd">${p.pop?'<span class="tag">Más completo</span>':''}<span class="n">Paquete ${p.n}</span><h3>${p.t}</h3>
+<div class="price"><b>${fmt(p.r)}</b><span>MXN / hora + traslado</span></div>
+<ul>${p.it.map(i=>`<li>${i}</li>`).join('')}<li class="op">Operador presente todo el evento</li></ul>
+<a class="btn btn-wa" href="${msg('Hola, quiero info del Paquete '+p.n+' – '+p.t)}" target="_blank" rel="noopener">Reservar Paquete ${p.n}</a></div></article>`).join('');
+
+const sel=document.getElementById('cPk'),h=document.getElementById('cH');
+sel.innerHTML=P.map(p=>`<option value="${p.n}">Paquete ${p.n} · ${p.t} · ${fmt(p.r)}/hr</option>`).join('');
+sel.value='3';
+const upd=()=>{let hr=Math.round(+h.value||3);hr=Math.min(12,Math.max(3,hr));
+ const p=P.find(x=>x.n==sel.value),srv=p.r*hr,tot=srv+300,ant=tot<3500?Math.round(tot/2):1500;
+ document.getElementById('oSrv').textContent=fmt(srv);
+ document.getElementById('oTot').textContent=fmt(tot);
+ document.getElementById('oAnt').textContent=fmt(ant)+(tot<3500?' (50%)':'');
+ document.getElementById('oWa').href=msg(`Hola, quiero apartar el Paquete ${p.n} – ${p.t} por ${hr} horas. Mi fecha es: `);
+ return hr;};
+sel.addEventListener('change',upd);
+h.addEventListener('change',()=>{h.value=upd()});h.addEventListener('input',upd);
+document.getElementById('hMinus').addEventListener('click',()=>{h.value=Math.max(3,+h.value-1);upd()});
+document.getElementById('hPlus').addEventListener('click',()=>{h.value=Math.min(12,+h.value+1);upd()});
+upd();
+
+const rail=document.getElementById('rail');
+const C=['Fiesta con luces de colores','Fiesta temática con iluminación morada','Evento en jardín con luces','DJ en cabina durante evento nocturno','Karaoke con iluminación verde','Cabina DJ en terraza','Vista del DJ en evento','Evento en jardín con mesas'];
+rail.innerHTML=C.map((c,i)=>`<div class="clip"><video muted loop playsinline preload="none" poster="assets/evento-${i+1}.webp" aria-label="${c} – DS Audio Querétaro"><source src="assets/evento-${i+1}.mp4" type="video/mp4"></video></div>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.4});rail.querySelectorAll('video').forEach(v=>io.observe(v))}
+if(reduce){const hv=document.querySelector('.hero video');hv.removeAttribute('autoplay');hv.pause()}
+const step=d=>rail.scrollBy({left:d*rail.querySelector('.clip').offsetWidth*1.05,behavior:'smooth'});
+document.getElementById('rPrev').addEventListener('click',()=>step(-1));
+document.getElementById('rNext').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const F=[
+ ['¿Se queda alguien con el equipo?','Sí. Todos los paquetes incluyen un operador presente durante todo el evento: montamos, cuidamos y operamos el equipo, y lo recogemos al terminar.'],
+ ['¿Cuál es el mínimo de horas?','El servicio mínimo es de 3 horas.'],
+ ['¿Cuánto cuesta el traslado?','Desde $300 MXN e incluye entrega, montaje y desmontaje. El costo exacto depende de la ubicación de tu evento.'],
+ ['¿Cómo aparto mi fecha?','Con un anticipo del 50% si tu evento cuesta menos de $3,500 MXN, o de $1,500 MXN si cuesta $3,500 o más. El resto se paga el día del evento.'],
+ ['¿Puedo cancelar?','Sí. Si cancelas con más de 15 días de anticipación, te devolvemos el anticipo completo. Entre 7 y 15 días, te devolvemos el 50%. Con menos de 7 días no hay reembolso.'],
+ ['¿Qué música ponen?','Todos los géneros. También puedes conectar tu propia playlist o mandarnos tus canciones antes del evento.'],
+ ['¿Qué es un "medio"?','Una bocina de frecuencias medias y altas: la que da claridad a voces e instrumentos. El subwoofer se encarga de los graves.'],
+ ['¿Atienden fechas especiales?','Sí. En fechas como el 31 de diciembre la tarifa puede ser distinta; pregúntanos por WhatsApp.']
+];
+document.getElementById('faq').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const ld=document.createElement('script');ld.type='application/ld+json';
+ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:F.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
+document.head.appendChild(ld);
+}
+</script>
 </body>
 </html>
